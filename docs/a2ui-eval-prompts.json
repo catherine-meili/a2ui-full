@@ -1,0 +1,139 @@
+{
+  "version": "1.0",
+  "protocol": "a2ui-v0.8",
+  "description": "A2UI Playground LLM Agent 评测用例：每条仅含 userPrompt 自然语言描述，用于 POST /api/agent 生成并人工/自动验收。",
+  "cases": [
+    {
+      "id": "eval-01",
+      "name": "欢迎标题",
+      "tags": ["text", "column", "atomic"],
+      "userPrompt": "极简欢迎页：Column 居中，h2「欢迎使用 A2UI Playground」，caption「由 Agent 生成的界面将在此预览」。"
+    },
+    {
+      "id": "eval-02",
+      "name": "商品详情卡",
+      "tags": ["card", "image", "text", "button"],
+      "userPrompt": "电商商品详情 Card：图、标题、描述、价格绑定 /product/*，示例 dataModel；图用 https picsum；底部主按钮「加入购物车」action addToCart。"
+    },
+    {
+      "id": "eval-03",
+      "name": "登录表单",
+      "tags": ["textfield", "checkbox", "button", "form"],
+      "userPrompt": "登录表单：标题「登录」；用户名、密码 TextField，记住我 CheckBox，绑定 /login/*；主按钮 action login，dynamicContext 带齐字段。"
+    },
+    {
+      "id": "eval-04",
+      "name": "用户资料卡",
+      "tags": ["card", "image", "text", "binding"],
+      "userPrompt": "用户资料 Card：左侧头像 Image（avatar），右侧姓名 h2、职位 body、邮箱 caption，绑定 /profile/name、title、email，附 dataModel 示例。"
+    },
+    {
+      "id": "eval-05",
+      "name": "购物车摘要",
+      "tags": ["row", "column", "text", "button", "binding"],
+      "userPrompt": "购物车摘要：标题「购物车」；Column/List 展示 2 件商品（名称、单价、数量 path 绑定）；底部合计金额 + 主按钮「去结算」action checkout。"
+    },
+    {
+      "id": "eval-06",
+      "name": "设置页 Tabs",
+      "tags": ["tabs", "textfield", "checkbox", "divider"],
+      "userPrompt": "设置页 Tabs：「个人资料」tab 内昵称 TextField 绑定 /settings/nickname；「通知」tab 内邮件通知 CheckBox 绑定 /settings/emailNotify。"
+    },
+    {
+      "id": "eval-07",
+      "name": "联系表单",
+      "tags": ["textfield", "multiplechoice", "button", "form"],
+      "userPrompt": "联系我们表单：姓名、邮箱、留言 TextField + 联系方式 MultipleChoice（Email/Phone/SMS），绑定 /contact/*；提交按钮 action submitContact。"
+    },
+    {
+      "id": "eval-08",
+      "name": "音乐播放器",
+      "tags": ["card", "image", "text", "slider", "button", "row"],
+      "userPrompt": "迷你音乐播放器 Card：封面 /player/coverUrl（picsum），歌名 h3、歌手 caption，进度 Slider 0–100；底部 Row 三按钮，播放为主按钮。"
+    },
+    {
+      "id": "eval-09",
+      "name": "通知列表",
+      "tags": ["list", "column", "text", "icon", "divider"],
+      "userPrompt": "通知中心：标题「通知」；3 条通知，每条 Row 含 Icon + 标题 body + 时间 caption，项间 Divider。"
+    },
+    {
+      "id": "eval-10",
+      "name": "删除确认 Modal",
+      "tags": ["modal", "button", "text", "column"],
+      "userPrompt": "删除确认 Modal：入口 Button 点击可开弹窗；或 Modal.openPath=/deleteModalOpen + 入口 Button localDataModelUpdate 置 true；弹窗 Column 含警告 +「确认删除」userAction confirmDelete +「取消」localDataModelUpdate 置 false。"
+    },
+    {
+      "id": "eval-11",
+      "name": "快递签收满意度",
+      "tags": ["card", "text", "slider", "multiplechoice", "button", "binding", "ecommerce"],
+      "userPrompt": "快递签收评价页：Card 订单摘要（运单号、商品、签收时间绑定 /feedback/*）；评分 Slider 1–5；差评 MultipleChoice（超时/破损等）；提交 action submitDeliveryFeedback。"
+    },
+    {
+      "id": "eval-12",
+      "name": "企业 onboarding",
+      "tags": ["textfield", "multiplechoice", "checkbox", "button", "form", "saas"],
+      "userPrompt": "企业 onboarding：公司名、团队规模 TextField；使用场景多选 MultipleChoice；同意条款 CheckBox，绑定 /onboarding/*；主按钮 action createWorkspace。"
+    },
+    {
+      "id": "eval-13",
+      "name": "门诊预约挂号",
+      "tags": ["textfield", "multiplechoice", "datetimeinput", "button", "form", "healthcare"],
+      "userPrompt": "门诊预约表单：姓名、手机 TextField，科室 MultipleChoice，预约时间 DateTimeInput，症状选填；绑定 /appointment/*；确认预约 action bookAppointment。"
+    },
+    {
+      "id": "eval-14",
+      "name": "商家经营日报",
+      "tags": ["row", "column", "card", "text", "icon", "binding", "ecommerce"],
+      "userPrompt": "商家经营日报：店铺名 h2、日期 caption；两 Card 展示今日成交额与待处理订单；底部提醒 Card（Icon warning + 文案），绑定 /shop/*。"
+    },
+    {
+      "id": "eval-15",
+      "name": "物流追踪刷新",
+      "tags": ["card", "text", "button", "localDataModelUpdate", "binding", "logistics"],
+      "userPrompt": "顺丰物流详情 Card：运单号、状态、最新节点、预计送达绑定 /shipment/*；按钮「刷新物流」用 localDataModelUpdate 把状态改为「运输中」并更新节点文案。"
+    },
+    {
+      "id": "eval-16",
+      "name": "出差行程天气",
+      "tags": ["card", "icon", "text", "row", "column", "binding", "travel"],
+      "userPrompt": "出差行程 Card：航班号 caption；Row 左列起降城市与时间，右 Card 目的地天气（Icon、温度、状况、穿衣建议），绑定 /trip/*。"
+    },
+    {
+      "id": "eval-17",
+      "name": "Sprint 站会看板",
+      "tags": ["column", "checkbox", "text", "divider", "row", "binding", "agile"],
+      "userPrompt": "Sprint 站会看板：标题 + 目标 caption；3 条任务 Row（CheckBox 完成态、标题、负责人、优先级 P0/P1/P2），项间 Divider，绑定 /sprint/*。"
+    },
+    {
+      "id": "eval-18",
+      "name": "房源在线看房",
+      "tags": ["video", "text", "column", "row", "button", "binding", "realestate"],
+      "userPrompt": "二手房看房：顶部 Video；标题、价格、建面/户型/楼层、卖点文案绑定 /listing/*；底部「收藏」「预约看房」按钮，预约 action scheduleViewing。"
+    },
+    {
+      "id": "eval-19",
+      "name": "新闻早报简报",
+      "tags": ["audioplayer", "text", "row", "column", "icon", "binding", "media"],
+      "userPrompt": "财经早报 Card：Row 左栏目标题/日期/时长 + Icon，右 AudioPlayer；摘要 body；「查看全文」borderless 按钮 action openBriefingDetail，绑定 /briefing/*。"
+    },
+    {
+      "id": "eval-20",
+      "name": "采购审批操作栏",
+      "tags": ["row", "column", "text", "button", "divider", "binding", "workflow"],
+      "userPrompt": "采购审批页：摘要 Column（单号、申请人、部门、事由、金额绑定 /purchase/*）；Divider 后 Row 三按钮「驳回」「取消」「批准采购」。"
+    },
+    {
+      "id": "eval-21",
+      "name": "多订单 StatusBadge",
+      "tags": ["statusbadge", "card", "row", "divider", "ecommerce"],
+      "userPrompt": "「我的订单」Card（extended catalog）：3 条订单 Divider 分隔，每条 Row 含运单号、更新时间、StatusBadge；状态分别为已发货 success、待支付 warning、已取消 error，数据绑定 /orders。"
+    },
+    {
+      "id": "eval-22",
+      "name": "SectionPanel 深层嵌套",
+      "tags": ["sectionpanel", "statusbadge", "column", "row", "icon", "nested", "custom-component"],
+      "userPrompt": "「运维告警」页（extended catalog）：根 Column 下至少 3 层嵌套 SectionPanel（每层 title + accent 分别为 primary/success/neutral），内层含 Column/Row/Icon/Text/StatusBadge，数据绑定 /alert。"
+    }
+  ]
+}

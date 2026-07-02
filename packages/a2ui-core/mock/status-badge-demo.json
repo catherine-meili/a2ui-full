@@ -1,0 +1,133 @@
+{
+  "beginRendering": {
+    "surfaceId": "surface-status-badge",
+    "root": "root-column",
+    "catalogId": "https://a2ui.org/playground/catalog/v0_8/extended.json"
+  },
+  "dataModelUpdate": {
+    "surfaceId": "surface-status-badge",
+    "path": "/order",
+    "contents": [
+      {
+        "key": "statusLabel",
+        "valueString": "运输中"
+      }
+    ]
+  },
+  "surfaceUpdate": {
+    "surfaceId": "surface-status-badge",
+    "components": [
+      {
+        "id": "root-column",
+        "component": {
+          "Column": {
+            "children": {
+              "explicitList": [
+                "title-text",
+                "badge-row",
+                "bound-badge"
+              ]
+            },
+            "alignment": "start",
+            "distribution": "start"
+          }
+        }
+      },
+      {
+        "id": "title-text",
+        "component": {
+          "Text": {
+            "text": {
+              "literalString": "StatusBadge 自定义组件示例"
+            },
+            "usageHint": "h3"
+          }
+        }
+      },
+      {
+        "id": "badge-row",
+        "component": {
+          "Row": {
+            "children": {
+              "explicitList": [
+                "badge-success",
+                "badge-warning",
+                "badge-error",
+                "badge-info",
+                "badge-neutral"
+              ]
+            },
+            "distribution": "start",
+            "alignment": "center"
+          }
+        }
+      },
+      {
+        "id": "badge-success",
+        "component": {
+          "StatusBadge": {
+            "label": {
+              "literalString": "已完成"
+            },
+            "variant": "success"
+          }
+        }
+      },
+      {
+        "id": "badge-warning",
+        "component": {
+          "StatusBadge": {
+            "label": {
+              "literalString": "待审核"
+            },
+            "variant": "warning"
+          }
+        }
+      },
+      {
+        "id": "badge-error",
+        "component": {
+          "StatusBadge": {
+            "label": {
+              "literalString": "已取消"
+            },
+            "variant": "error"
+          }
+        }
+      },
+      {
+        "id": "badge-info",
+        "component": {
+          "StatusBadge": {
+            "label": {
+              "literalString": "处理中"
+            },
+            "variant": "info"
+          }
+        }
+      },
+      {
+        "id": "badge-neutral",
+        "component": {
+          "StatusBadge": {
+            "label": {
+              "literalString": "草稿"
+            },
+            "variant": "neutral"
+          }
+        }
+      },
+      {
+        "id": "bound-badge",
+        "component": {
+          "StatusBadge": {
+            "label": {
+              "path": "/order/statusLabel"
+            },
+            "variant": "info"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,405 @@
+{
+  "beginRendering": {
+    "surfaceId": "surface-shopping-cart",
+    "root": "root-column"
+  },
+  "surfaceUpdate": {
+    "surfaceId": "surface-shopping-cart",
+    "components": [
+      {
+        "id": "root-column",
+        "component": {
+          "Column": {
+            "children": {
+              "explicitList": [
+                "header-row",
+                "cart-list",
+                "divider",
+                "footer-row"
+              ]
+            },
+            "distribution": "start",
+            "alignment": "stretch"
+          }
+        }
+      },
+      {
+        "id": "header-row",
+        "component": {
+          "Row": {
+            "children": { "explicitList": ["cart-icon", "header-title"] },
+            "distribution": "start",
+            "alignment": "center"
+          }
+        }
+      },
+      {
+        "id": "cart-icon",
+        "component": {
+          "Icon": { "name": { "literalString": "shoppingCart" } }
+        }
+      },
+      {
+        "id": "header-title",
+        "component": {
+          "Text": {
+            "text": { "literalString": "Shopping Cart" },
+            "usageHint": "h2"
+          }
+        }
+      },
+      {
+        "id": "cart-list",
+        "component": {
+          "List": {
+            "children": {
+              "explicitList": ["item-card-0", "item-card-1", "item-card-2"]
+            },
+            "direction": "vertical",
+            "alignment": "stretch"
+          }
+        }
+      },
+      {
+        "id": "item-card-0",
+        "component": { "Card": { "child": "item-row-0" } }
+      },
+      {
+        "id": "item-row-0",
+        "component": {
+          "Row": {
+            "children": { "explicitList": ["item-img-0", "item-info-0"] },
+            "distribution": "start",
+            "alignment": "start"
+          }
+        }
+      },
+      {
+        "id": "item-img-0",
+        "component": {
+          "Image": {
+            "url": { "path": "/items/0/imageUrl" },
+            "fit": "cover",
+            "usageHint": "icon"
+          }
+        }
+      },
+      {
+        "id": "item-info-0",
+        "component": {
+          "Column": {
+            "children": { "explicitList": ["item-name-0", "item-meta-0"] },
+            "distribution": "start",
+            "alignment": "stretch"
+          }
+        }
+      },
+      {
+        "id": "item-name-0",
+        "component": {
+          "Text": {
+            "text": { "path": "/items/0/name" },
+            "usageHint": "h4"
+          }
+        }
+      },
+      {
+        "id": "item-meta-0",
+        "component": {
+          "Row": {
+            "children": { "explicitList": ["item-price-0", "item-qty-0"] },
+            "distribution": "spaceBetween",
+            "alignment": "center"
+          }
+        }
+      },
+      {
+        "id": "item-price-0",
+        "component": {
+          "Text": {
+            "text": { "path": "/items/0/price" },
+            "usageHint": "body"
+          }
+        }
+      },
+      {
+        "id": "item-qty-0",
+        "component": {
+          "Text": {
+            "text": { "path": "/items/0/qty" },
+            "usageHint": "caption"
+          }
+        }
+      },
+      {
+        "id": "item-card-1",
+        "component": { "Card": { "child": "item-row-1" } }
+      },
+      {
+        "id": "item-row-1",
+        "component": {
+          "Row": {
+            "children": { "explicitList": ["item-img-1", "item-info-1"] },
+            "distribution": "start",
+            "alignment": "start"
+          }
+        }
+      },
+      {
+        "id": "item-img-1",
+        "component": {
+          "Image": {
+            "url": { "path": "/items/1/imageUrl" },
+            "fit": "cover",
+            "usageHint": "icon"
+          }
+        }
+      },
+      {
+        "id": "item-info-1",
+        "component": {
+          "Column": {
+            "children": { "explicitList": ["item-name-1", "item-meta-1"] },
+            "distribution": "start",
+            "alignment": "stretch"
+          }
+        }
+      },
+      {
+        "id": "item-name-1",
+        "component": {
+          "Text": {
+            "text": { "path": "/items/1/name" },
+            "usageHint": "h4"
+          }
+        }
+      },
+      {
+        "id": "item-meta-1",
+        "component": {
+          "Row": {
+            "children": { "explicitList": ["item-price-1", "item-qty-1"] },
+            "distribution": "spaceBetween",
+            "alignment": "center"
+          }
+        }
+      },
+      {
+        "id": "item-price-1",
+        "component": {
+          "Text": {
+            "text": { "path": "/items/1/price" },
+            "usageHint": "body"
+          }
+        }
+      },
+      {
+        "id": "item-qty-1",
+        "component": {
+          "Text": {
+            "text": { "path": "/items/1/qty" },
+            "usageHint": "caption"
+          }
+        }
+      },
+      {
+        "id": "item-card-2",
+        "component": { "Card": { "child": "item-row-2" } }
+      },
+      {
+        "id": "item-row-2",
+        "component": {
+          "Row": {
+            "children": { "explicitList": ["item-img-2", "item-info-2"] },
+            "distribution": "start",
+            "alignment": "start"
+          }
+        }
+      },
+      {
+        "id": "item-img-2",
+        "component": {
+          "Image": {
+            "url": { "path": "/items/2/imageUrl" },
+            "fit": "cover",
+            "usageHint": "icon"
+          }
+        }
+      },
+      {
+        "id": "item-info-2",
+        "component": {
+          "Column": {
+            "children": { "explicitList": ["item-name-2", "item-meta-2"] },
+            "distribution": "start",
+            "alignment": "stretch"
+          }
+        }
+      },
+      {
+        "id": "item-name-2",
+        "component": {
+          "Text": {
+            "text": { "path": "/items/2/name" },
+            "usageHint": "h4"
+          }
+        }
+      },
+      {
+        "id": "item-meta-2",
+        "component": {
+          "Row": {
+            "children": { "explicitList": ["item-price-2", "item-qty-2"] },
+            "distribution": "spaceBetween",
+            "alignment": "center"
+          }
+        }
+      },
+      {
+        "id": "item-price-2",
+        "component": {
+          "Text": {
+            "text": { "path": "/items/2/price" },
+            "usageHint": "body"
+          }
+        }
+      },
+      {
+        "id": "item-qty-2",
+        "component": {
+          "Text": {
+            "text": { "path": "/items/2/qty" },
+            "usageHint": "caption"
+          }
+        }
+      },
+      {
+        "id": "divider",
+        "component": { "Divider": { "axis": "horizontal" } }
+      },
+      {
+        "id": "footer-row",
+        "component": {
+          "Row": {
+            "children": {
+              "explicitList": ["total-text", "discount-btn", "checkout-btn"]
+            },
+            "distribution": "spaceBetween",
+            "alignment": "center"
+          }
+        }
+      },
+      {
+        "id": "total-text",
+        "component": {
+          "Text": {
+            "text": { "path": "/total" },
+            "usageHint": "h3"
+          }
+        }
+      },
+      {
+        "id": "discount-btn",
+        "component": {
+          "Button": {
+            "child": "discount-label",
+            "action": {
+              "name": "applyDiscount",
+              "handler": "localDataModelUpdate",
+              "dataModelUpdate": {
+                "surfaceId": "surface-shopping-cart",
+                "contents": [
+                  { "key": "total", "valueString": "Total: $296.07 (10% off)" }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "discount-label",
+        "component": {
+          "Text": {
+            "text": { "literalString": "10% off" },
+            "usageHint": "body"
+          }
+        }
+      },
+      {
+        "id": "checkout-btn",
+        "component": {
+          "Button": {
+            "child": "checkout-label",
+            "primary": true,
+            "action": {
+              "name": "checkout",
+              "handler": "userAction",
+              "context": [
+                {
+                  "key": "surfaceId",
+                  "value": { "literalString": "surface-shopping-cart" }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "checkout-label",
+        "component": {
+          "Text": {
+            "text": { "literalString": "Checkout" },
+            "usageHint": "body"
+          }
+        }
+      }
+    ]
+  },
+  "dataModelUpdate": {
+    "surfaceId": "surface-shopping-cart",
+    "contents": [
+      {
+        "key": "items",
+        "valueMap": [
+          {
+            "key": "0",
+            "valueMap": [
+              { "key": "name", "valueString": "Wireless Headphones Pro" },
+              { "key": "price", "valueString": "$199.99" },
+              { "key": "qty", "valueString": "Qty: 1" },
+              {
+                "key": "imageUrl",
+                "valueString": "https://picsum.photos/seed/cart-headphones/80/80"
+              }
+            ]
+          },
+          {
+            "key": "1",
+            "valueMap": [
+              { "key": "name", "valueString": "USB-C Charging Cable (2m)" },
+              { "key": "price", "valueString": "$24.99" },
+              { "key": "qty", "valueString": "Qty: 2" },
+              {
+                "key": "imageUrl",
+                "valueString": "https://picsum.photos/seed/cart-cable/80/80"
+              }
+            ]
+          },
+          {
+            "key": "2",
+            "valueMap": [
+              { "key": "name", "valueString": "Laptop Stand — Aluminum" },
+              { "key": "price", "valueString": "$79.00" },
+              { "key": "qty", "valueString": "Qty: 1" },
+              {
+                "key": "imageUrl",
+                "valueString": "https://picsum.photos/seed/cart-stand/80/80"
+              }
+            ]
+          }
+        ]
+      },
+      { "key": "total", "valueString": "Total: $328.97" }
+    ]
+  }
+}

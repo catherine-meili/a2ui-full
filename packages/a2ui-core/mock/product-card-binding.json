@@ -1,0 +1,52 @@
+{
+  "beginRendering": {
+    "surfaceId": "surface-product-binding",
+    "root": "root-card"
+  },
+  "surfaceUpdate": {
+    "surfaceId": "surface-product-binding",
+    "components": [
+      {
+        "id": "root-card",
+        "component": {
+          "Card": { "child": "main-column" }
+        }
+      },
+      {
+        "id": "main-column",
+        "component": {
+          "Column": {
+            "children": { "explicitList": ["product-name", "product-price"] },
+            "distribution": "start",
+            "alignment": "stretch"
+          }
+        }
+      },
+      {
+        "id": "product-name",
+        "component": {
+          "Text": {
+            "text": { "path": "/name" },
+            "usageHint": "h3"
+          }
+        }
+      },
+      {
+        "id": "product-price",
+        "component": {
+          "Text": {
+            "text": { "path": "/price" },
+            "usageHint": "body"
+          }
+        }
+      }
+    ]
+  },
+  "dataModelUpdate": {
+    "surfaceId": "surface-product-binding",
+    "contents": [
+      { "key": "name", "valueString": "Wireless Headphones Pro" },
+      { "key": "price", "valueString": "$199.99" }
+    ]
+  }
+}

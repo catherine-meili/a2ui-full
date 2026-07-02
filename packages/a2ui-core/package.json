@@ -1,0 +1,27 @@
+{
+  "name": "a2ui-core",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "dependencies": {
+    "zustand": "^5.0.12"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "mocha",
+    "test:store": "mocha test/store.test.ts",
+    "test:parser": "mocha test/parser.test.ts",
+    "lint": "echo \"lint: a2ui-core (see root eslint)\""
+  },
+  "devDependencies": {
+    "@types/chai": "^5.2.3",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^25.5.0",
+    "chai": "^6.2.2",
+    "mocha": "^11.7.5",
+    "tsx": "^4.19.0"
+  }
+}

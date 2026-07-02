@@ -1,0 +1,432 @@
+{
+  "beginRendering": {
+    "surfaceId": "surface-notifications",
+    "root": "root-column",
+    "styles": {
+      "primaryColor": "#1677ff"
+    }
+  },
+  "dataModelUpdate": {
+    "surfaceId": "surface-notifications",
+    "path": "/",
+    "contents": [
+      {
+        "key": "title",
+        "valueString": "通知"
+      },
+      {
+        "key": "notif1Icon",
+        "valueString": "mail"
+      },
+      {
+        "key": "notif1Title",
+        "valueString": "您有一条新的系统消息，请及时查看。"
+      },
+      {
+        "key": "notif1Time",
+        "valueString": "今天 09:30"
+      },
+      {
+        "key": "notif2Icon",
+        "valueString": "notifications"
+      },
+      {
+        "key": "notif2Title",
+        "valueString": "订单 #20250614 已发货，预计明天送达。"
+      },
+      {
+        "key": "notif2Time",
+        "valueString": "昨天 18:45"
+      },
+      {
+        "key": "notif3Icon",
+        "valueString": "warning"
+      },
+      {
+        "key": "notif3Title",
+        "valueString": "账户安全提醒：检测到异地登录，请确认是否为本人操作。"
+      },
+      {
+        "key": "notif3Time",
+        "valueString": "2025-06-12 14:20"
+      },
+      {
+        "key": "deleteModalOpen",
+        "valueBoolean": false
+      }
+    ]
+  },
+  "surfaceUpdate": {
+    "surfaceId": "surface-notifications",
+    "components": [
+      {
+        "id": "root-column",
+        "component": {
+          "Column": {
+            "children": {
+              "explicitList": [
+                "page-title",
+                "divider-top",
+                "notif-row-1",
+                "divider-1",
+                "notif-row-2",
+                "divider-2",
+                "notif-row-3",
+                "delete-modal"
+              ]
+            },
+            "distribution": "start",
+            "alignment": "stretch"
+          }
+        }
+      },
+      {
+        "id": "page-title",
+        "component": {
+          "Text": {
+            "text": {
+              "path": "/title"
+            },
+            "usageHint": "h1"
+          }
+        }
+      },
+      {
+        "id": "divider-top",
+        "component": {
+          "Divider": {
+            "axis": "horizontal"
+          }
+        }
+      },
+      {
+        "id": "notif-row-1",
+        "component": {
+          "Row": {
+            "children": {
+              "explicitList": [
+                "notif1-icon",
+                "notif1-content"
+              ]
+            },
+            "distribution": "start",
+            "alignment": "center"
+          }
+        }
+      },
+      {
+        "id": "notif1-icon",
+        "component": {
+          "Icon": {
+            "name": {
+              "path": "/notif1Icon"
+            }
+          }
+        }
+      },
+      {
+        "id": "notif1-content",
+        "component": {
+          "Column": {
+            "children": {
+              "explicitList": [
+                "notif1-title",
+                "notif1-time"
+              ]
+            },
+            "distribution": "start",
+            "alignment": "start"
+          }
+        }
+      },
+      {
+        "id": "notif1-title",
+        "component": {
+          "Text": {
+            "text": {
+              "path": "/notif1Title"
+            },
+            "usageHint": "body"
+          }
+        }
+      },
+      {
+        "id": "notif1-time",
+        "component": {
+          "Text": {
+            "text": {
+              "path": "/notif1Time"
+            },
+            "usageHint": "caption"
+          }
+        }
+      },
+      {
+        "id": "divider-1",
+        "component": {
+          "Divider": {
+            "axis": "horizontal"
+          }
+        }
+      },
+      {
+        "id": "notif-row-2",
+        "component": {
+          "Row": {
+            "children": {
+              "explicitList": [
+                "notif2-icon",
+                "notif2-content"
+              ]
+            },
+            "distribution": "start",
+            "alignment": "center"
+          }
+        }
+      },
+      {
+        "id": "notif2-icon",
+        "component": {
+          "Icon": {
+            "name": {
+              "path": "/notif2Icon"
+            }
+          }
+        }
+      },
+      {
+        "id": "notif2-content",
+        "component": {
+          "Column": {
+            "children": {
+              "explicitList": [
+                "notif2-title",
+                "notif2-time"
+              ]
+            },
+            "distribution": "start",
+            "alignment": "start"
+          }
+        }
+      },
+      {
+        "id": "notif2-title",
+        "component": {
+          "Text": {
+            "text": {
+              "path": "/notif2Title"
+            },
+            "usageHint": "body"
+          }
+        }
+      },
+      {
+        "id": "notif2-time",
+        "component": {
+          "Text": {
+            "text": {
+              "path": "/notif2Time"
+            },
+            "usageHint": "caption"
+          }
+        }
+      },
+      {
+        "id": "divider-2",
+        "component": {
+          "Divider": {
+            "axis": "horizontal"
+          }
+        }
+      },
+      {
+        "id": "notif-row-3",
+        "component": {
+          "Row": {
+            "children": {
+              "explicitList": [
+                "notif3-icon",
+                "notif3-content"
+              ]
+            },
+            "distribution": "start",
+            "alignment": "center"
+          }
+        }
+      },
+      {
+        "id": "notif3-icon",
+        "component": {
+          "Icon": {
+            "name": {
+              "path": "/notif3Icon"
+            }
+          }
+        }
+      },
+      {
+        "id": "notif3-content",
+        "component": {
+          "Column": {
+            "children": {
+              "explicitList": [
+                "notif3-title",
+                "notif3-time"
+              ]
+            },
+            "distribution": "start",
+            "alignment": "start"
+          }
+        }
+      },
+      {
+        "id": "notif3-title",
+        "component": {
+          "Text": {
+            "text": {
+              "path": "/notif3Title"
+            },
+            "usageHint": "body"
+          }
+        }
+      },
+      {
+        "id": "notif3-time",
+        "component": {
+          "Text": {
+            "text": {
+              "path": "/notif3Time"
+            },
+            "usageHint": "caption"
+          }
+        }
+      },
+      {
+        "id": "delete-modal",
+        "component": {
+          "Modal": {
+            "entryPointChild": "delete-btn",
+            "contentChild": "delete-modal-content",
+            "openPath": "/deleteModalOpen"
+          }
+        }
+      },
+      {
+        "id": "delete-btn",
+        "component": {
+          "Button": {
+            "child": "delete-btn-label",
+            "primary": false,
+            "action": {
+              "name": "openDeleteModal",
+              "handler": "localDataModelUpdate",
+              "dataModelUpdate": {
+                "surfaceId": "surface-notifications",
+                "contents": [
+                  {
+                    "key": "deleteModalOpen",
+                    "valueBoolean": true
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "delete-btn-label",
+        "component": {
+          "Text": {
+            "text": {
+              "literalString": "删除"
+            },
+            "usageHint": "body"
+          }
+        }
+      },
+      {
+        "id": "delete-modal-content",
+        "component": {
+          "Column": {
+            "children": {
+              "explicitList": [
+                "delete-warning-text",
+                "delete-confirm-btn",
+                "delete-cancel-btn"
+              ]
+            },
+            "distribution": "start",
+            "alignment": "stretch"
+          }
+        }
+      },
+      {
+        "id": "delete-warning-text",
+        "component": {
+          "Text": {
+            "text": {
+              "literalString": "确定要删除该通知吗？此操作不可撤销。"
+            },
+            "usageHint": "body"
+          }
+        }
+      },
+      {
+        "id": "delete-confirm-btn",
+        "component": {
+          "Button": {
+            "child": "delete-confirm-btn-label",
+            "primary": true,
+            "action": {
+              "name": "confirmDelete"
+            }
+          }
+        }
+      },
+      {
+        "id": "delete-confirm-btn-label",
+        "component": {
+          "Text": {
+            "text": {
+              "literalString": "确认删除"
+            },
+            "usageHint": "body"
+          }
+        }
+      },
+      {
+        "id": "delete-cancel-btn",
+        "component": {
+          "Button": {
+            "child": "delete-cancel-btn-label",
+            "primary": false,
+            "action": {
+              "name": "cancelDelete",
+              "handler": "localDataModelUpdate",
+              "dataModelUpdate": {
+                "surfaceId": "surface-notifications",
+                "contents": [
+                  {
+                    "key": "deleteModalOpen",
+                    "valueBoolean": false
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "delete-cancel-btn-label",
+        "component": {
+          "Text": {
+            "text": {
+              "literalString": "取消"
+            },
+            "usageHint": "body"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "beginRendering": {
+    "surfaceId": "surface-local-update",
+    "root": "root-column"
+  },
+  "surfaceUpdate": {
+    "surfaceId": "surface-local-update",
+    "components": [
+      {
+        "id": "root-column",
+        "component": {
+          "Column": {
+            "children": { "explicitList": ["status-text", "update-btn"] },
+            "distribution": "start",
+            "alignment": "stretch"
+          }
+        }
+      },
+      {
+        "id": "status-text",
+        "component": {
+          "Text": {
+            "text": { "path": "/message" },
+            "usageHint": "h2"
+          }
+        }
+      },
+      {
+        "id": "update-btn",
+        "component": {
+          "Button": {
+            "child": "update-btn-label",
+            "primary": true,
+            "action": {
+              "name": "updateMessage",
+              "handler": "localDataModelUpdate",
+              "dataModelUpdate": {
+                "surfaceId": "surface-local-update",
+                "contents": [
+                  { "key": "message", "valueString": "已更新！（本地 localDataModelUpdate）" }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "update-btn-label",
+        "component": {
+          "Text": {
+            "text": { "literalString": "更新文案" },
+            "usageHint": "body"
+          }
+        }
+      }
+    ]
+  },
+  "dataModelUpdate": {
+    "surfaceId": "surface-local-update",
+    "contents": [
+      { "key": "message", "valueString": "点击按钮更新我" }
+    ]
+  }
+}

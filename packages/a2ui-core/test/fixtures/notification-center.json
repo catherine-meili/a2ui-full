@@ -1,0 +1,183 @@
+{
+  "beginRendering": {
+    "surfaceId": "notification-center",
+    "root": "root-col"
+  },
+  "dataModelUpdate": {
+    "surfaceId": "notification-center",
+    "path": "/notif",
+    "contents": [
+      { "key": "1/time", "valueString": "10:30" },
+      { "key": "2/time", "valueString": "昨天 14:20" },
+      { "key": "3/time", "valueString": "2023-10-01" }
+    ]
+  },
+  "surfaceUpdate": {
+    "surfaceId": "notification-center",
+    "components": [
+      {
+        "id": "root-col",
+        "component": {
+          "Column": {
+            "children": { "explicitList": ["title-text", "notif-list"] },
+            "alignment": "stretch"
+          }
+        }
+      },
+      {
+        "id": "title-text",
+        "component": {
+          "Text": {
+            "text": { "literalString": "通知" },
+            "usageHint": "h2"
+          }
+        }
+      },
+      {
+        "id": "notif-list",
+        "component": {
+          "List": {
+            "children": {
+              "explicitList": ["row-1", "div-1", "row-2", "div-2", "row-3"]
+            },
+            "direction": "vertical"
+          }
+        }
+      },
+      {
+        "id": "row-1",
+        "component": {
+          "Row": {
+            "children": { "explicitList": ["icon-1", "col-1"] },
+            "alignment": "center"
+          }
+        }
+      },
+      {
+        "id": "icon-1",
+        "component": {
+          "Icon": { "name": { "literalString": "notifications" } }
+        }
+      },
+      {
+        "id": "col-1",
+        "component": {
+          "Column": {
+            "children": { "explicitList": ["text-1-title", "text-1-time"] },
+            "alignment": "start"
+          }
+        }
+      },
+      {
+        "id": "text-1-title",
+        "component": {
+          "Text": {
+            "text": { "literalString": "系统升级通知" },
+            "usageHint": "body"
+          }
+        }
+      },
+      {
+        "id": "text-1-time",
+        "component": {
+          "Text": {
+            "text": { "path": "/notif/1/time" },
+            "usageHint": "caption"
+          }
+        }
+      },
+      {
+        "id": "div-1",
+        "component": { "Divider": { "axis": "horizontal" } }
+      },
+      {
+        "id": "row-2",
+        "component": {
+          "Row": {
+            "children": { "explicitList": ["icon-2", "col-2"] },
+            "alignment": "center"
+          }
+        }
+      },
+      {
+        "id": "icon-2",
+        "component": {
+          "Icon": { "name": { "literalString": "notifications" } }
+        }
+      },
+      {
+        "id": "col-2",
+        "component": {
+          "Column": {
+            "children": { "explicitList": ["text-2-title", "text-2-time"] },
+            "alignment": "start"
+          }
+        }
+      },
+      {
+        "id": "text-2-title",
+        "component": {
+          "Text": {
+            "text": { "literalString": "新消息提醒" },
+            "usageHint": "body"
+          }
+        }
+      },
+      {
+        "id": "text-2-time",
+        "component": {
+          "Text": {
+            "text": { "path": "/notif/2/time" },
+            "usageHint": "caption"
+          }
+        }
+      },
+      {
+        "id": "div-2",
+        "component": { "Divider": { "axis": "horizontal" } }
+      },
+      {
+        "id": "row-3",
+        "component": {
+          "Row": {
+            "children": { "explicitList": ["icon-3", "col-3"] },
+            "alignment": "center"
+          }
+        }
+      },
+      {
+        "id": "icon-3",
+        "component": {
+          "Icon": { "name": { "literalString": "notifications" } }
+        }
+      },
+      {
+        "id": "col-3",
+        "component": {
+          "Column": {
+            "children": { "explicitList": ["text-3-title", "text-3-time"] },
+            "alignment": "start"
+          }
+        }
+      },
+      {
+        "id": "text-3-title",
+        "component": {
+          "Text": {
+            "text": { "literalString": "账户安全验证" },
+            "usageHint": "body"
+          }
+        }
+      },
+      {
+        "id": "text-3-time",
+        "component": {
+          "Text": {
+            "text": { "path": "/notif/3/time" },
+            "usageHint": "caption"
+          }
+        }
+      }
+    ]
+  }
+}

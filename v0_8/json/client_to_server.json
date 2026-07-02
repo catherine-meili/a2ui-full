@@ -1,0 +1,109 @@
+{
+  "title": "A2UI (Agent to UI) Client-to-Server Event Schema",
+  "description": "Describes JSON payloads for client events. Standard v0.8 wire messages use exactly one of: userAction, error. The playground extension adds localDataModelUpdate (client-internal only, same semantics as server dataModelUpdate) for actions with handler localDataModelUpdate — see v0_8/docs/client_local_interaction_extension.md.",
+  "type": "object",
+  "minProperties": 1,
+  "maxProperties": 1,
+  "$defs": {
+    "dataModelUpdatePayload": {
+      "type": "object",
+      "description": "Same structure as server-to-client dataModelUpdate (v0_8/json/server_to_client.json). Used by localDataModelUpdate and by component action.dataModelUpdate when handler is localDataModelUpdate.",
+      "additionalProperties": false,
+      "properties": {
+        "surfaceId": {
+          "type": "string",
+          "description": "The surface whose data model is updated."
+        },
+        "path": {
+          "type": "string",
+          "description": "Optional path within the data model (e.g. '/total'). If omitted or '/', the entire model at the update root is replaced by contents."
+        },
+        "contents": {
+          "type": "array",
+          "description": "Adjacency-list data entries (key + exactly one value* field).",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "key": { "type": "string" },
+              "valueString": { "type": "string" },
+              "valueNumber": { "type": "number" },
+              "valueBoolean": { "type": "boolean" },
+              "valueMap": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "key": { "type": "string" },
+                    "valueString": { "type": "string" },
+                    "valueNumber": { "type": "number" },
+                    "valueBoolean": { "type": "boolean" },
+                    "valueMap": {
+                      "type": "array",
+                      "items": { "type": "object" }
+                    }
+                  },
+                  "required": ["key"]
+                }
+              }
+            },
+            "required": ["key"]
+          }
+        }
+      },
+      "required": ["contents", "surfaceId"]
+    }
+  },
+  "properties": {
+    "userAction": {
+      "type": "object",
+      "description": "Reports a user-initiated action from a component. Transmitted to the server via A2A when the component action handler is userAction (default).",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the action, taken from the component's action.name property."
+        },
+        "surfaceId": {
+          "type": "string",
+          "description": "The id of the surface where the event originated."
+        },
+        "sourceComponentId": {
+          "type": "string",
+          "description": "The id of the component that triggered the event."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "An ISO 8601 timestamp of when the event occurred."
+        },
+        "context": {
+          "type": "object",
+          "description": "A JSON object containing the key-value pairs from the component's action.context, after resolving all data bindings.",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "name",
+        "surfaceId",
+        "sourceComponentId",
+        "timestamp",
+        "context"
+      ]
+    },
+    "localDataModelUpdate": {
+      "$ref": "#/$defs/dataModelUpdatePayload",
+      "description": "Playground / renderer extension (NOT sent over A2A). When a component action specifies handler localDataModelUpdate, the client applies this payload locally by invoking the same code path as an inbound server dataModelUpdate (e.g. a2uiParser.parseMessage). Use for optimistic UI or demos without a round-trip server."
+    },
+    "error": {
+      "type": "object",
+      "description": "Reports a client-side error. The content is flexible.",
+      "additionalProperties": true
+    }
+  },
+  "oneOf": [
+    { "required": ["userAction"] },
+    { "required": ["localDataModelUpdate"] },
+    { "required": ["error"] }
+  ]
+}

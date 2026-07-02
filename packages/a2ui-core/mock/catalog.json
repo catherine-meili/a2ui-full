@@ -1,0 +1,70 @@
+{
+  "mocks": [
+    {
+      "id": "agent-callback",
+      "label": "Agent Callback（通知中心 + Modal）",
+      "description": "Agent 多轮合并样例：通知列表 + openPath 删除确认 Modal；localDataModelUpdate 不应清空 path 绑定",
+      "document": "agent-callback.json"
+    },
+    {
+      "id": "local-update-button",
+      "label": "Local Update (minimal)",
+      "description": "按钮 → localDataModelUpdate → 更新 /message 文案",
+      "document": "local-update-button.json"
+    },
+    {
+      "id": "simple-text",
+      "label": "Simple Text",
+      "description": "单组件 Text",
+      "document": "simple-text.json"
+    },
+    {
+      "id": "column-three-text",
+      "label": "Column + 3 Text",
+      "description": "Column 容器 + 3 个 Text",
+      "document": "column-three-text.json"
+    },
+    {
+      "id": "nested-layout",
+      "label": "Nested Layout",
+      "description": "Column / Row 多级嵌套",
+      "document": "nested-layout.json"
+    },
+    {
+      "id": "product-card-binding",
+      "label": "Product Card (Binding)",
+      "description": "dataModelUpdate + path 绑定 Text",
+      "document": "product-card-binding.json"
+    },
+    {
+      "id": "binding-profile",
+      "label": "Binding Profile",
+      "description": "dataModelUpdate + literal/path 混合绑定",
+      "document": "binding-profile.json"
+    },
+    {
+      "id": "status-badge-demo",
+      "label": "StatusBadge 自定义组件",
+      "description": "Playground 扩展：StatusBadge 五色 variant + path 绑定",
+      "document": "status-badge-demo.json"
+    },
+    {
+      "id": "section-panel-nested",
+      "label": "SectionPanel 深层嵌套",
+      "description": "Playground 扩展：3 层 SectionPanel + Column/Row + StatusBadge",
+      "document": "section-panel-nested-demo.json"
+    },
+    {
+      "id": "shopping-cart",
+      "label": "Shopping Cart",
+      "description": "购物车：path 绑定；10% off 为 localDataModelUpdate，Checkout 为 userAction",
+      "document": "shopping-cart.json"
+    },
+    {
+      "id": "modal-action-bound",
+      "label": "Modal（action 驱动）",
+      "description": "openPath + Button localDataModelUpdate 开/关弹窗；确认删除为 userAction",
+      "document": "modal-action-bound.json"
+    }
+  ]
+}

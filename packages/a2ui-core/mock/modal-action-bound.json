@@ -1,0 +1,161 @@
+{
+  "beginRendering": {
+    "surfaceId": "surface-modal-action",
+    "root": "root-column"
+  },
+  "surfaceUpdate": {
+    "surfaceId": "surface-modal-action",
+    "components": [
+      {
+        "id": "root-column",
+        "component": {
+          "Column": {
+            "children": {
+              "explicitList": ["hint-text", "delete-modal"]
+            },
+            "distribution": "start",
+            "alignment": "stretch"
+          }
+        }
+      },
+      {
+        "id": "hint-text",
+        "component": {
+          "Text": {
+            "text": {
+              "literalString": "点击「删除账户」通过 localDataModelUpdate 打开弹窗（openPath 绑定）"
+            },
+            "usageHint": "body"
+          }
+        }
+      },
+      {
+        "id": "delete-modal",
+        "component": {
+          "Modal": {
+            "entryPointChild": "open-delete-btn",
+            "contentChild": "delete-modal-body",
+            "openPath": { "path": "/deleteModalOpen" }
+          }
+        }
+      },
+      {
+        "id": "open-delete-btn",
+        "component": {
+          "Button": {
+            "child": "open-delete-label",
+            "action": {
+              "name": "openDeleteModal",
+              "handler": "localDataModelUpdate",
+              "dataModelUpdate": {
+                "surfaceId": "surface-modal-action",
+                "contents": [{ "key": "deleteModalOpen", "valueBoolean": true }]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "open-delete-label",
+        "component": {
+          "Text": {
+            "text": { "literalString": "删除账户" },
+            "usageHint": "body"
+          }
+        }
+      },
+      {
+        "id": "delete-modal-body",
+        "component": {
+          "Column": {
+            "children": {
+              "explicitList": ["delete-warn", "delete-actions"]
+            },
+            "distribution": "start",
+            "alignment": "stretch"
+          }
+        }
+      },
+      {
+        "id": "delete-warn",
+        "component": {
+          "Text": {
+            "text": {
+              "literalString": "此操作不可恢复，确认删除账户？"
+            },
+            "usageHint": "body"
+          }
+        }
+      },
+      {
+        "id": "delete-actions",
+        "component": {
+          "Row": {
+            "children": {
+              "explicitList": ["confirm-delete-btn", "cancel-delete-btn"]
+            },
+            "distribution": "end",
+            "alignment": "center"
+          }
+        }
+      },
+      {
+        "id": "confirm-delete-btn",
+        "component": {
+          "Button": {
+            "child": "confirm-delete-label",
+            "primary": true,
+            "action": {
+              "name": "confirmDelete",
+              "handler": "userAction",
+              "context": [
+                {
+                  "key": "confirmed",
+                  "value": { "literalBoolean": true }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "confirm-delete-label",
+        "component": {
+          "Text": {
+            "text": { "literalString": "确认删除" },
+            "usageHint": "body"
+          }
+        }
+      },
+      {
+        "id": "cancel-delete-btn",
+        "component": {
+          "Button": {
+            "child": "cancel-delete-label",
+            "action": {
+              "name": "closeDeleteModal",
+              "handler": "localDataModelUpdate",
+              "dataModelUpdate": {
+                "surfaceId": "surface-modal-action",
+                "contents": [{ "key": "deleteModalOpen", "valueBoolean": false }]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "cancel-delete-label",
+        "component": {
+          "Text": {
+            "text": { "literalString": "取消" },
+            "usageHint": "body"
+          }
+        }
+      }
+    ]
+  },
+  "dataModelUpdate": {
+    "surfaceId": "surface-modal-action",
+    "contents": [{ "key": "deleteModalOpen", "valueBoolean": false }]
+  }
+}

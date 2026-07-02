@@ -1,0 +1,54 @@
+{
+  "title": "A2UI v0.8 — Component action handler extension (playground)",
+  "description": "Extends standard catalog Button.action for client-side routing: userAction (server round-trip) vs localDataModelUpdate (client-only, simulates server dataModelUpdate). Not part of the baseline A2UI spec; optional for renderers that support local state without an agent.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Action identifier. For userAction, sent as userAction.name. For localDataModelUpdate, used only in client logs/events."
+    },
+    "handler": {
+      "type": "string",
+      "enum": ["userAction", "localDataModelUpdate"],
+      "default": "userAction",
+      "description": "userAction: build client_to_server.userAction and send via A2A. localDataModelUpdate: apply action.dataModelUpdate locally; do not send to server."
+    },
+    "context": {
+      "type": "array",
+      "description": "Only used when handler is userAction. Resolved against the surface data model at click time.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "key": { "type": "string" },
+          "value": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "path": { "type": "string" },
+              "literalString": { "type": "string" },
+              "literalNumber": { "type": "number" },
+              "literalBoolean": { "type": "boolean" }
+            }
+          }
+        },
+        "required": ["key", "value"]
+      }
+    },
+    "dataModelUpdate": {
+      "$ref": "../client_to_server.json#/$defs/dataModelUpdatePayload",
+      "description": "Required when handler is localDataModelUpdate. Applied locally as { dataModelUpdate: <this object> }."
+    }
+  },
+  "required": ["name"],
+  "allOf": [
+    {
+      "if": {
+        "properties": { "handler": { "const": "localDataModelUpdate" } },
+        "required": ["handler"]
+      },
+      "then": { "required": ["dataModelUpdate"] }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "import": "tsx/esm",
+  "spec": "test/**/*.test.ts",
+  "timeout": 5000,
+  "extension": ["ts"]
+}

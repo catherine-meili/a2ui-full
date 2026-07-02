@@ -1,0 +1,56 @@
+{
+  "beginRendering": {
+    "surfaceId": "surface-column",
+    "root": "root-column"
+  },
+  "surfaceUpdate": {
+    "surfaceId": "surface-column",
+    "components": [
+      {
+        "id": "root-column",
+        "component": {
+          "Column": {
+            "children": {
+              "explicitList": ["text-1", "text-2", "text-3"]
+            },
+            "distribution": "start",
+            "alignment": "stretch"
+          }
+        }
+      },
+      {
+        "id": "text-1",
+        "component": {
+          "Text": {
+            "text": {
+              "literalString": "First line"
+            },
+            "usageHint": "h1"
+          }
+        }
+      },
+      {
+        "id": "text-2",
+        "component": {
+          "Text": {
+            "text": {
+              "literalString": "Second line"
+            },
+            "usageHint": "h2"
+          }
+        }
+      },
+      {
+        "id": "text-3",
+        "component": {
+          "Text": {
+            "text": {
+              "literalString": "Third line"
+            },
+            "usageHint": "body"
+          }
+        }
+      }
+    ]
+  }
+}

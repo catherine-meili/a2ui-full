@@ -1,0 +1,175 @@
+{
+  "beginRendering": {
+    "surfaceId": "surface-nested",
+    "root": "root-column"
+  },
+  "surfaceUpdate": {
+    "surfaceId": "surface-nested",
+    "components": [
+      {
+        "id": "root-column",
+        "component": {
+          "Column": {
+            "children": {
+              "explicitList": [
+                "header-text",
+                "main-row",
+                "stats-row",
+                "footer-text"
+              ]
+            },
+            "distribution": "start",
+            "alignment": "stretch"
+          }
+        }
+      },
+      {
+        "id": "header-text",
+        "component": {
+          "Text": {
+            "text": {
+              "literalString": "A2UI Dashboard"
+            },
+            "usageHint": "h1"
+          }
+        }
+      },
+      {
+        "id": "main-row",
+        "component": {
+          "Row": {
+            "children": {
+              "explicitList": ["left-column", "right-column"]
+            },
+            "distribution": "spaceBetween",
+            "alignment": "start"
+          }
+        }
+      },
+      {
+        "id": "left-column",
+        "component": {
+          "Column": {
+            "children": {
+              "explicitList": ["left-title", "left-body"]
+            },
+            "distribution": "start",
+            "alignment": "stretch"
+          }
+        }
+      },
+      {
+        "id": "left-title",
+        "component": {
+          "Text": {
+            "text": {
+              "literalString": "Left Panel"
+            },
+            "usageHint": "h2"
+          }
+        }
+      },
+      {
+        "id": "left-body",
+        "component": {
+          "Text": {
+            "text": {
+              "literalString": "Nested Column inside Row — level 3"
+            },
+            "usageHint": "body"
+          }
+        }
+      },
+      {
+        "id": "right-column",
+        "component": {
+          "Column": {
+            "children": {
+              "explicitList": ["right-title", "right-body"]
+            },
+            "distribution": "start",
+            "alignment": "stretch"
+          }
+        }
+      },
+      {
+        "id": "right-title",
+        "component": {
+          "Text": {
+            "text": {
+              "literalString": "Right Panel"
+            },
+            "usageHint": "h2"
+          }
+        }
+      },
+      {
+        "id": "right-body",
+        "component": {
+          "Text": {
+            "text": {
+              "literalString": "Another nested Column — level 3"
+            },
+            "usageHint": "body"
+          }
+        }
+      },
+      {
+        "id": "stats-row",
+        "component": {
+          "Row": {
+            "children": {
+              "explicitList": ["stat-1", "stat-2", "stat-3"]
+            },
+            "distribution": "spaceEvenly",
+            "alignment": "center"
+          }
+        }
+      },
+      {
+        "id": "stat-1",
+        "component": {
+          "Text": {
+            "text": {
+              "literalString": "Users: 128"
+            },
+            "usageHint": "caption"
+          }
+        }
+      },
+      {
+        "id": "stat-2",
+        "component": {
+          "Text": {
+            "text": {
+              "literalString": "Sessions: 42"
+            },
+            "usageHint": "caption"
+          }
+        }
+      },
+      {
+        "id": "stat-3",
+        "component": {
+          "Text": {
+            "text": {
+              "literalString": "Errors: 0"
+            },
+            "usageHint": "caption"
+          }
+        }
+      },
+      {
+        "id": "footer-text",
+        "component": {
+          "Text": {
+            "text": {
+              "literalString": "Multi-level tree: Column → Row → Column → Text"
+            },
+            "usageHint": "caption"
+          }
+        }
+      }
+    ]
+  }
+}

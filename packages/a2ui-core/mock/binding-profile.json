@@ -1,0 +1,57 @@
+{
+  "beginRendering": {
+    "surfaceId": "surface-binding-profile",
+    "root": "root-column"
+  },
+  "surfaceUpdate": {
+    "surfaceId": "surface-binding-profile",
+    "components": [
+      {
+        "id": "root-column",
+        "component": {
+          "Column": {
+            "children": {
+              "explicitList": ["header-text", "name-text", "email-text"]
+            },
+            "distribution": "start",
+            "alignment": "stretch"
+          }
+        }
+      },
+      {
+        "id": "header-text",
+        "component": {
+          "Text": {
+            "text": { "literalString": "User Profile" },
+            "usageHint": "h2"
+          }
+        }
+      },
+      {
+        "id": "name-text",
+        "component": {
+          "Text": {
+            "text": { "path": "/name" },
+            "usageHint": "body"
+          }
+        }
+      },
+      {
+        "id": "email-text",
+        "component": {
+          "Text": {
+            "text": { "path": "/email" },
+            "usageHint": "caption"
+          }
+        }
+      }
+    ]
+  },
+  "dataModelUpdate": {
+    "surfaceId": "surface-binding-profile",
+    "contents": [
+      { "key": "name", "valueString": "Alice Chen" },
+      { "key": "email", "valueString": "alice@example.com" }
+    ]
+  }
+}

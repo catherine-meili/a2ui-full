@@ -1,0 +1,168 @@
+{
+  "beginRendering": {
+    "surfaceId": "surface-section-panel",
+    "catalogId": "https://a2ui.org/playground/catalog/v0_8/extended.json",
+    "root": "root-column",
+    "styles": {
+      "primaryColor": "#1677ff"
+    }
+  },
+  "dataModelUpdate": {
+    "surfaceId": "surface-section-panel",
+    "path": "/alert",
+    "contents": [
+      { "key": "pageTitle", "valueString": "运维告警中心" },
+      { "key": "level1Title", "valueString": "一级 · 服务概览" },
+      { "key": "statusLabel", "valueString": "运行中" },
+      { "key": "summary", "valueString": "核心服务 12/12 正常，近 1h 无 P0 事件。" },
+      { "key": "level2Title", "valueString": "二级 · 实例明细" },
+      { "key": "level3Title", "valueString": "三级 · 节点详情" },
+      { "key": "nodeNote", "valueString": "节点 api-gw-03 · CPU 42% · 内存 61%" },
+      { "key": "nodeStatus", "valueString": "健康" }
+    ]
+  },
+  "surfaceUpdate": {
+    "surfaceId": "surface-section-panel",
+    "components": [
+      {
+        "id": "root-column",
+        "component": {
+          "Column": {
+            "children": { "explicitList": ["page-title", "section-l1"] },
+            "alignment": "stretch"
+          }
+        }
+      },
+      {
+        "id": "page-title",
+        "component": {
+          "Text": {
+            "text": { "path": "/alert/pageTitle" },
+            "usageHint": "h2"
+          }
+        }
+      },
+      {
+        "id": "section-l1",
+        "component": {
+          "SectionPanel": {
+            "title": { "path": "/alert/level1Title" },
+            "accent": "primary",
+            "child": "col-l1"
+          }
+        }
+      },
+      {
+        "id": "col-l1",
+        "component": {
+          "Column": {
+            "children": {
+              "explicitList": ["header-row", "summary-text", "section-l2"]
+            },
+            "alignment": "stretch"
+          }
+        }
+      },
+      {
+        "id": "header-row",
+        "component": {
+          "Row": {
+            "children": { "explicitList": ["header-icon", "header-badge"] },
+            "distribution": "spaceBetween",
+            "alignment": "center"
+          }
+        }
+      },
+      {
+        "id": "header-icon",
+        "component": {
+          "Icon": { "name": { "literalString": "check" } }
+        }
+      },
+      {
+        "id": "header-badge",
+        "component": {
+          "StatusBadge": {
+            "label": { "path": "/alert/statusLabel" },
+            "variant": "success"
+          }
+        }
+      },
+      {
+        "id": "summary-text",
+        "component": {
+          "Text": {
+            "text": { "path": "/alert/summary" },
+            "usageHint": "body"
+          }
+        }
+      },
+      {
+        "id": "section-l2",
+        "component": {
+          "SectionPanel": {
+            "title": { "path": "/alert/level2Title" },
+            "accent": "success",
+            "child": "col-l2"
+          }
+        }
+      },
+      {
+        "id": "col-l2",
+        "component": {
+          "Column": {
+            "children": { "explicitList": ["section-l3"] },
+            "alignment": "stretch"
+          }
+        }
+      },
+      {
+        "id": "section-l3",
+        "component": {
+          "SectionPanel": {
+            "title": { "path": "/alert/level3Title" },
+            "accent": "neutral",
+            "child": "col-l3"
+          }
+        }
+      },
+      {
+        "id": "col-l3",
+        "component": {
+          "Column": {
+            "children": { "explicitList": ["node-note", "node-badge-row"] },
+            "alignment": "stretch"
+          }
+        }
+      },
+      {
+        "id": "node-note",
+        "component": {
+          "Text": {
+            "text": { "path": "/alert/nodeNote" },
+            "usageHint": "body"
+          }
+        }
+      },
+      {
+        "id": "node-badge-row",
+        "component": {
+          "Row": {
+            "children": { "explicitList": ["node-badge"] },
+            "distribution": "end",
+            "alignment": "center"
+          }
+        }
+      },
+      {
+        "id": "node-badge",
+        "component": {
+          "StatusBadge": {
+            "label": { "path": "/alert/nodeStatus" },
+            "variant": "info"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "./catalog_description_schema.json",
+  "catalogId": "https://a2ui.org/playground/catalog/v0_8/extended.json",
+  "title": "A2UI Playground Extended Catalog (v0.8)",
+  "description": "Standard catalog v0.8 plus Playground custom components. Client must register matching renderMap entries.",
+  "extendsStandardCatalog": "https://a2ui.org/specification/v0_8/standard_catalog_definition.json",
+  "components": {
+    "StatusBadge": {
+      "type": "object",
+      "description": "A colored pill badge for status labels (e.g. order state, approval result). Playground custom component.",
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "object",
+          "description": "Badge text. literalString or path binding.",
+          "additionalProperties": false,
+          "properties": {
+            "literalString": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            }
+          }
+        },
+        "variant": {
+          "type": "string",
+          "description": "Visual style: success (green), warning (amber), error (red), info (blue), neutral (gray). Defaults to neutral.",
+          "enum": ["success", "warning", "error", "info", "neutral"]
+        }
+      },
+      "required": ["label"]
+    },
+    "SectionPanel": {
+      "type": "object",
+      "description": "Bordered nested section container with optional title. Uses child (single component id) for deep nesting with Column/Row/SectionPanel.",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "object",
+          "description": "Section header. literalString or path.",
+          "additionalProperties": false,
+          "properties": {
+            "literalString": { "type": "string" },
+            "path": { "type": "string" }
+          }
+        },
+        "accent": {
+          "type": "string",
+          "description": "Left border accent: primary (blue), success (green), neutral (gray).",
+          "enum": ["primary", "success", "neutral"]
+        },
+        "child": {
+          "type": "string",
+          "description": "Component id of the single child root (required for nesting)."
+        }
+      },
+      "required": ["child"]
+    }
+  },
+  "styles": {
+    "font": {
+      "type": "string",
+      "description": "The primary font for the UI."
+    },
+    "primaryColor": {
+      "type": "string",
+      "description": "The primary UI color as a hexadecimal code (e.g., '#00BFFF').",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    }
+  }
+}
