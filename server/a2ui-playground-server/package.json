@@ -9,7 +9,7 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "tsx --test src/**/*.test.ts",
-    "lint": "echo \"lint: a2ui-playground-server\""
+    "lint": "eslint . --config ../../eslint.config.js"
   },
   "dependencies": {
     "a2ui-core": "workspace:*"

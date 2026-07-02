@@ -1,5 +1,7 @@
 # A2UI Playground
 
+[![CI](https://github.com/catherine-meili/a2ui-full/actions/workflows/ci.yml/badge.svg)](https://github.com/catherine-meili/a2ui-full/actions/workflows/ci.yml)
+
 基于 [A2UI v0.8](https://github.com/google/A2UI) 协议的 Agent 流式 UI 渲染与调试平台。支持 JSONL 增量解析、组件树构建、React 渲染，以及 Mock / LLM 双通道 Agent 联调。
 
 **LLM 为 token 级真流式**：调用 `chat/completions` 时开启 `stream: true`，边接收 token 边增量解析 JSONL，每凑齐一条协议消息就立即推送并渲染——组件随 LLM 生成进度逐个出现，而非等整包 JSON 生成完再一次性渲染。

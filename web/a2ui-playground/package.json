@@ -8,7 +8,7 @@
     "build": "tsc -p tsconfig.json --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "lint": "echo \"lint: a2ui-playground\""
+    "lint": "eslint . --config ../../eslint.config.js"
   },
   "dependencies": {
     "a2ui-core": "workspace:*",

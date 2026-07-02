@@ -9,7 +9,7 @@
     "dev": "tsc -p tsconfig.json --watch",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "tsx --test src/**/*.test.ts",
-    "lint": "echo \"lint: a2ui-react\""
+    "lint": "eslint . --config ../../eslint.config.js"
   },
   "dependencies": {
     "a2ui-core": "workspace:*"

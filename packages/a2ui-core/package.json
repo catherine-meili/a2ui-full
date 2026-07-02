@@ -14,7 +14,7 @@
     "test": "mocha",
     "test:store": "mocha test/store.test.ts",
     "test:parser": "mocha test/parser.test.ts",
-    "lint": "echo \"lint: a2ui-core (see root eslint)\""
+    "lint": "eslint . --config ../../eslint.config.js"
   },
   "devDependencies": {
     "@types/chai": "^5.2.3",
